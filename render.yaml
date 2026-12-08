@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: scholarai-backend
+    runtime: python
+    plan: 0.5c-512mb
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: scholarai-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////var/data/research.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CHROMA_DIR
+        value: /var/data/chroma_db
+      - key: DEFAULT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: CORS_ORIGINS
+        value: https://frontend-gilt-one-16.vercel.app
+      - key: GEMINI_API_KEY
+        sync: false
