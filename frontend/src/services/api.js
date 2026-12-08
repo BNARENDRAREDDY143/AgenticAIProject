@@ -2,7 +2,13 @@ import axios from 'axios'
 
 // Use Vite's same-origin development proxy by default. This avoids browser
 // CORS and localhost/127.0.0.1 differences when running on Windows.
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' })
+const apiBaseUrl = import.meta.env.VITE_API_URL || (
+  import.meta.env.PROD
+    ? 'https://backend-pied-nu-96.vercel.app/api'
+    : '/api'
+)
+
+export const api = axios.create({ baseURL: apiBaseUrl })
 
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('scholarai_token')
